@@ -14,9 +14,79 @@ You can use methods like:
 console.log(datepicker.getDate())
 ```
 
+### jQueryDatepicker Object
+
+#### Methods
+
+##### Method: event(str)
+
+```javascript
+$datepicker.on(jQueryDatepicker.event('date_selected'), function (event, date) {
+    if (date.mode == 'date') {
+        console.log('date selected:', date);
+    } else if (date.mode == 'start_date') {
+        console.log('start date selected:', date);
+    }
+});
+```
+
+#### Statics
+
+* jQueryDatepicker.**day_names_short** - (obj) *(Should be three characters.)*
+* jQueryDatepicker.**day_names** - (obj)
+* jQueryDatepicker.**month_names** - (obj)
+
+*Note: Indexes of these objects begin from 1.*
+
+#### Events
+
+##### Event: date_selected
+
+This event pass an **date_object** to callback. Usage is like to:
+
+```javascript
+$datepicker.on(jQueryDatepicker.event('date_selected'), function (event, date) {
+    if (date.mode == 'date') {
+        console.log('date selected:', date);
+    } else if (date.mode == 'start_date') {
+        console.log('start date selected:', date);
+    }
+
+    if (datepicker.isStartDateSelected()) {
+        $start.show().html('<b>start date:</b> '+date.start_date.date.toString());
+    }
+
+    $selected.show().html('<b>date:</b> '+date.date.toString());
+});
+```
+
+Param **date_object** is like to:
+
+```javascript
+{
+  "mode": "date",
+  "details": {
+    "year": 2017,
+    "month": 1,
+    "day": 21,
+    "dayofweek": 6
+  },
+  "date": "2017-01-20T21:00:00.000Z",
+  "start_date": {
+    "details": {
+      "year": 2017,
+      "month": 1,
+      "day": 4
+    },
+    "date": "2017-01-03T21:00:00.000Z"
+  },
+  "from_user": false
+}
+```
+
 ### Methods
 
-#### Method: setMode()
+#### Method: setMode(str)
 Switching mode such as selecting *date* or *start_date*.
 
 ```javascript
@@ -39,13 +109,13 @@ datepicker.toggleMode();
 console.log(datepicker.getMode());
 ```
 
-#### Method: setDisabled()
+#### Method: setDisabled(bool)
 
 ```javascript
 datepicker.setDisabled(true);
 ```
 
-#### Method: setDate()
+#### Method: setDate(obj)
 
 ```javascript
 datepicker.setDate({
@@ -57,7 +127,7 @@ datepicker.setDate({
 });
 ```
 
-#### Method: setStartDate()
+#### Method: setStartDate(obj)
 Same of *setDate()*.
 
 #### Method: getDate()
@@ -134,4 +204,44 @@ Same of *clearDate()*
 
 ```javascript
 console.log(datepicker.is_disabled);
+```
+
+
+### I18N
+
+```javascript
+jQueryDatepicker.day_names_short = {
+    1: 'Mon',
+    2: 'Tue',
+    3: 'Wed',
+    4: 'Thu',
+    5: 'Fri',
+    6: 'Sat',
+    7: 'Sun'
+};
+
+jQueryDatepicker.day_names = {
+    1: 'Monday',
+    2: 'Tuesday',
+    3: 'Wednesday',
+    4: 'Thursday',
+    5: 'Friday',
+    6: 'Saturday',
+    7: 'Sunday'
+};
+
+jQueryDatepicker.month_names = {
+    1: 'January',
+    2: 'February',
+    3: 'March',
+    4: 'April',
+    5: 'May',
+    6: 'June',
+    7: 'July',
+    8: 'Agust',
+    9: 'September',
+    10: 'October',
+    11: 'November',
+    12: 'December'
+};
 ```

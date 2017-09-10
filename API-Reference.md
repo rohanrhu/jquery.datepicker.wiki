@@ -38,9 +38,9 @@ $datepicker.on(jQueryDatepicker.event('date_selected'), function (event, date) {
 
 *Note: Indexes of these objects begin from 1.*
 
-#### Events
+### Events
 
-##### Event: date_selected
+#### Event: date_selected
 
 This event pass an **date_object** to callback. Usage is like to:
 

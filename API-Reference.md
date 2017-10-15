@@ -71,14 +71,14 @@ Param **date_object** is like to:
     "day": 21,
     "dayofweek": 6
   },
-  "date": "2017-01-20T21:00:00.000Z",
+  "date": "2017-01-20T21:00:00.000Z", /* Date() Object */
   "start_date": {
     "details": {
       "year": 2017,
       "month": 1,
       "day": 4
     },
-    "date": "2017-01-03T21:00:00.000Z"
+    "date": "2017-01-03T21:00:00.000Z" /* Date() Object */
   },
   "from_user": false
 }
@@ -145,14 +145,14 @@ Output is like to:
     "day": 21,
     "dayofweek": 6
   },
-  "date": "2017-01-20T21:00:00.000Z",
+  "date": "2017-01-20T21:00:00.000Z", /* Date() Object */
   "start_date": {
     "details": {
       "year": 2017,
       "month": 1,
       "day": 4
     },
-    "date": "2017-01-03T21:00:00.000Z"
+    "date": "2017-01-03T21:00:00.000Z" /* Date() Object */
   }
 }
 ```
@@ -173,7 +173,7 @@ Output is like to:
     "month": 1,
     "day": 4
   },
-  "date": "2017-01-03T21:00:00.000Z"
+  "date": "2017-01-03T21:00:00.000Z" /* Date() Object */
 }
 ```
 
